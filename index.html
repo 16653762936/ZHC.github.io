@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=1200, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Technical Art Portfolio | 技术美术作品集</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/showcase/projects.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -52,7 +53,7 @@
             </a>
         </div>
         
-        <!-- 关于我信息卡片 -->-->
+        <!-- 关于我信息卡片 -->
         <div class="hero-about-card">
             <div class="about-card-content">
                 <div class="about-avatar">
@@ -144,6 +145,30 @@
                         </div>
                         <h3 class="item-title">技术美术作品集混剪</h3>
                         <p class="item-desc">精选作品总览，展示技术美术综合能力与创意实现</p>
+                    </div>
+                </article>
+
+                <article id="nexa" class="portfolio-item feature" data-category="tool ai">
+                    <div class="item-image">
+                        <img src="assets/showcase/director.png" alt="NEXA 导演台的双人分镜、机位和时间轴" loading="lazy">
+                        <span class="feature-label">▶　01:59</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-tags"><span class="tag">Electron</span><span class="tag">AI 创作工具</span></div>
+                        <h3 class="item-title"><button type="button" aria-haspopup="dialog" aria-controls="nexa-film">NEXA Canvas · 无限画布</button></h3>
+                        <p class="item-desc">把人物、场景和音频放进同一张画布。用节点连起参考图和生成结果，逐镜调整角色造型与画面。</p>
+                    </div>
+                </article>
+
+                <article class="portfolio-item feature" data-category="visual procedural">
+                    <div class="item-image">
+                        <img src="assets/showcase/evening.png" alt="日和町入夜后的灯光与河岸" loading="lazy">
+                        <span class="feature-label">实机图集　↘</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-tags"><span class="tag">UE 5.9</span><span class="tag">程序化场景</span></div>
+                        <h3 class="item-title"><a href="#hiyori">小城慢慢 · 日和町</a></h3>
+                        <p class="item-desc">用程序搭建微缩街区，从屋瓦、店招到沿河的电车线路。拖动游戏时间轴，观察日影和窗灯的变化。</p>
                     </div>
                 </article>
 
@@ -492,6 +517,29 @@
                 <p class="section-desc">个人或团队开发的独立游戏项目</p>
             </div>
 
+            <article id="hiyori" class="game-showcase">
+                <div class="game-header">
+                    <div class="game-title-area">
+                        <h3 class="game-title">小城慢慢 · 日和町</h3>
+                        <div class="game-tags"><span class="tag">UE 5.9</span><span class="tag">模拟经营原型</span></div>
+                    </div>
+                    <p class="game-intro">从一间小店开始，抽取建筑、规划铺面，让街区慢慢热闹起来。切换到观光模式，跟着居民和电车走过三座桥，看河岸从白天到入夜的变化。</p>
+                </div>
+                <figure class="town-scene">
+                    <a href="assets/showcase/evening.png" target="_blank" rel="noopener" aria-label="在新标签页查看街景原图">
+                        <img src="assets/showcase/evening.png" alt="沿河夜景" loading="lazy" width="1920" height="1080">
+                    </a>
+                    <figcaption>
+                        <div role="group" aria-label="切换实机截图">
+                            <button type="button" data-file="evening" aria-pressed="true">沿河夜景</button>
+                            <button type="button" data-file="day" aria-pressed="false">日间街景</button>
+                            <button type="button" data-file="corner" aria-pressed="false">街角近景</button>
+                        </div>
+                        <a href="assets/showcase/credits.txt" target="_blank" rel="noopener">素材署名 ↗</a>
+                    </figcaption>
+                </figure>
+            </article>
+
             <!-- 游戏1: MyInteractGame -->
             <article class="game-showcase">
                 <div class="game-header">
@@ -654,6 +702,11 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <dialog id="nexa-film" aria-label="NEXA 画布 · 从想法到成片">
+        <form method="dialog"><strong>NEXA 画布 · 从想法到成片</strong><button aria-label="关闭视频">×</button></form>
+        <video controls playsinline preload="none" src="assets/showcase/nexa.mp4"></video>
+    </dialog>
+    <script src="script.js?v=showcase1"></script>
+    <script src="assets/showcase/projects.js"></script>
 </body>
 </html>

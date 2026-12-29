@@ -1,0 +1,40 @@
+.feature { position:relative }
+.feature, #hiyori { scroll-margin-top:108px }
+.feature img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .4s }
+.feature:hover img { transform:scale(1.035) }
+.feature-label {
+    position:absolute; right:16px; bottom:14px; color:white; background:rgba(3,8,22,.86);
+    font:600 13px var(--font-sans); border:1px solid var(--border-color);
+    border-radius:24px; padding:7px 14px; pointer-events:none;
+}
+.feature .item-title :is(a,button) {
+    color:inherit; text-decoration:none; background:none; border:0; padding:0;
+    font:inherit; text-align:left; cursor:pointer;
+}
+.feature .item-title :is(a,button)::after { content:""; position:absolute; inset:0 }
+.feature:focus-within { outline:2px solid var(--accent-cyan) }
+#nexa-film {
+    margin:auto; padding:0; width:min(1080px,94vw); border:1px solid var(--border-color);
+    background:var(--card); color:white; border-radius:16px; overflow:hidden;
+}
+#nexa-film::backdrop { background:#01040cef; backdrop-filter:blur(6px) }
+#nexa-film form, .town-scene figcaption {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+}
+#nexa-film form { padding:10px 18px }
+#nexa-film button { background:none; color:inherit; font-size:28px; cursor:pointer; border:0; width:42px }
+#nexa-film video { width:100%; display:block; aspect-ratio:16/9; max-height:74vh; background:black }
+body:has(#nexa-film[open]) { overflow:hidden }
+.town-scene { margin:0 }
+.town-scene img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; cursor:zoom-in }
+.town-scene figcaption { margin-top:18px }
+.town-scene div { display:flex; gap:8px; flex-wrap:wrap }
+.town-scene button, .town-scene figcaption a {
+    font:500 14px var(--font-sans); color:var(--text-secondary); text-decoration:none;
+}
+.town-scene button {
+    cursor:pointer; border-radius:24px; padding:9px 18px; background:var(--surface);
+    border:1px solid var(--border-color);
+}
+.town-scene button[aria-pressed="true"] { color:white; background:#5244b6; border-color:#998cff }
+.town-scene button:hover, .town-scene figcaption a:hover { color:var(--accent-cyan) }

@@ -313,7 +313,7 @@ if (hero) {
 // ========================================
 // 作品项点击效果
 // ========================================
-document.querySelectorAll('.portfolio-item').forEach(item => {
+document.querySelectorAll('.portfolio-item:not(.feature)').forEach(item => {
     item.addEventListener('click', () => {
         const title = item.querySelector('.item-title').textContent;
         showNotification(`正在查看: ${title}`, 'info');
@@ -508,7 +508,7 @@ function copyWechat() {
 // 视频控制功能（可选）
 // ========================================
 function initVideoControls() {
-    const videos = document.querySelectorAll('video');
+    const videos = document.querySelectorAll('video:not(#nexa-film video)');
     
     videos.forEach(video => {
         // 确保视频静音（浏览器要求自动播放必须静音）

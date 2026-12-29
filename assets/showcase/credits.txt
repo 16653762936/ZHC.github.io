@@ -1,0 +1,29 @@
+﻿小城慢慢 · 日和町 | 街景素材署名
+
+Sandflow · Sand3D
+
+数据源为 Sandflow/sand3d-objaverse (https://huggingface.co/datasets/Sandflow/sand3d-objaverse) 与 ModelScope 镜像 (https://modelscope.cn/datasets/Sandflow/sand3d-objaverse)。Sandflow 的重建成果使用 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)，选入的五个上游模型也标注 CC BY 4.0。Sandflow 将原作重建为程序并导出 USDA。本项目提取静态三角网格，重新定中心、缩放、着色并将模型组合进街区。原始 USDA 与逐件记录位于 Tools/SandModels。没有使用 Dust 权重。
+
+- 1450 — "Ramen-Yatai" by mathiastossens, https://sketchfab.com/3d-models/26b5306f70df4848a7b740f8f3287613, CC-BY-4.0; modified: rewritten as a sand3d program · Sand3D 文件 (https://huggingface.co/datasets/Sandflow/sand3d-objaverse/blob/main/usda/0000/objaverse-26b5306f70df4848a7b740f8f3287613.usda)
+- 2138 — "Japanese street light" by huiminchen0111, https://sketchfab.com/3d-models/385a7cef98084a6698cd0a1c93acf21b, CC-BY-4.0; modified: rewritten as a sand3d program · Sand3D 文件 (https://huggingface.co/datasets/Sandflow/sand3d-objaverse/blob/main/usda/0000/objaverse-385a7cef98084a6698cd0a1c93acf21b.usda)
+- 28570 — "Shrine Gate (Torii)" by malcolmdjgr, https://sketchfab.com/3d-models/1e113b0c282b4dcda7f4eebc0d1ccb8c, CC-BY-4.0; modified: rewritten as a sand3d program · Sand3D 文件 (https://huggingface.co/datasets/Sandflow/sand3d-objaverse/blob/main/usda/0007/objaverse-1e113b0c282b4dcda7f4eebc0d1ccb8c.usda)
+- 3549 — "Old Japanese Post Box" by dustyrusty, https://sketchfab.com/3d-models/5e0f504bb5d144809390dac8c66a6dd5, CC-BY-4.0; modified: rewritten as a sand3d program · Sand3D 文件 (https://huggingface.co/datasets/Sandflow/sand3d-objaverse/blob/main/usda/0000/objaverse-5e0f504bb5d144809390dac8c66a6dd5.usda)
+- 9436 — "Park Bench Stylized Handpainted Game Ready]" by Qurka, https://sketchfab.com/3d-models/fc8ccc0807f34b709c0a8f735dd70f03, CC-BY-4.0; modified: rewritten as a sand3d program · [Sand3D 文件 (https://huggingface.co/datasets/Sandflow/sand3d-objaverse/blob/main/usda/0000/objaverse-fc8ccc0807f34b709c0a8f735dd70f03.usda)
+
+Tools/SandIndex 仅为开发查询使用，未加载进游戏。它摘录了上述分集 66,887 条路径、授权、归属、几何拟合分数及校验元数据，保留逐项 attribution 字段。原始 Objaverse 数据库 (https://objaverse.allenai.org/) 适用 ODC-By (https://opendatacommons.org/licenses/by/1-0/)。引用 Sand3D 时请注明 Thibault Neveu and Andréa Loy, sand3d (https://github.com/Sandflow-ai/sand3d), 2026, v1.6.2。原始数据研究见 Matt Deitke et al., Objaverse: A Universe of Annotated 3D Objects (https://arxiv.org/abs/2212.08051), 2022。
+
+3DAssets.dev
+
+以下七件 GLB 来自 3DAssets.dev (https://3dassets.dev/)，检索结果均标注 CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)。Tools/GLB 保留源文件，游戏使用静态几何与调整后的色板。
+
+- cat.glb — Cat Grooming (Calico) (Cats, Dogs and Pets at Home) (https://3dassets.dev/assets/companion-animals-and-pet-home-cat-grooming-calico-c309939f)
+- cycle.glb — Commuter Bicycle (Japanese School and City Street) (https://3dassets.dev/assets/japanese-school-and-city-street-bicycle-commuter-d3ed9187)
+- lamp.glb — Hanging Lantern (Fantasy Bathhouse and Thermal Sanctuary) (https://3dassets.dev/assets/fantasy-bathhouse-and-thermal-sanctuary-fantasy-bathho-90f3d683)
+- loaf.glb — Bakery Counter With Cakes (Pixel Modern Supermarket) (https://3dassets.dev/assets/pixel-modern-supermarket-bakery-counter-cakes-c329d457)
+- notice.glb — Bulletin Board (Japanese School and City Street) (https://3dassets.dev/assets/japanese-school-and-city-street-bulletin-board-468eac47)
+- seat.glb — Cafe table and chair pair (Garden Centre and Florist) (https://3dassets.dev/assets/garden-centre-and-florist-cafe-table-and-chair-pair-9d4dc2a4)
+- soda.glb — Drinks Vending Machine (Japanese School and City Street) (https://3dassets.dev/assets/japanese-school-and-city-street-vending-machine-e6d81bc5)
+
+字体
+
+店面招牌轮廓由 Rounded Mplus 1c Bold (https://fonts.google.com/specimen/M+PLUS+Rounded+1c) 制作，Copyright 2016 The Rounded M+ Project Authors. 字体与 SIL Open Font License 1.1 位于 Tools/Rounded.ttf 与 Tools/OFL.txt。游戏界面使用 霞鹜文楷精简版 Medium (https://github.com/lxgw/LxgwWenKai-Lite) 原字体文件。Copyright 2021–2026 LXGW, Copyright 2020 The Klee Project Authors. 工程中的文件和 SIL Open Font License 1.1 位于 Content/TownData/Fonts。独立试玩包另附 Licenses/OFL-WenKai.txt 和 Licenses/OFL-RoundedMPlus.txt。
