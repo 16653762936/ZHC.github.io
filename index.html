@@ -1,712 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1200, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Technical Art Portfolio | 技术美术作品集</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="assets/showcase/projects.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>郑海川 · 技术美术作品集 — Haichuan Zheng</title>
+  <meta name="description" content="郑海川的技术美术作品集。收录 Unreal Engine 实时渲染、Houdini 程序化生成、影视特效、工具开发与独立游戏作品。">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta property="og:title" content="郑海川 · 技术美术作品集">
+  <meta property="og:image" content="https://16653762936.github.io/ZHC.github.io/assets/showcase/evening.png">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/covers/evening.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/type/noto.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('hc.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="styles.css?v=hc2">
+  <script defer src="projects.js?v=hc2"></script>
+  <script defer src="script.js?v=hc2"></script>
 </head>
 <body>
-    <!-- 背景层 -->
-    <div class="dot-grid"></div>
-    <div class="ambient-glow" style="top: -200px; left: -200px;"></div>
-    <div class="ambient-glow second" style="bottom: -200px; right: -200px;"></div>
-    
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">TA</span>
-                <span class="logo-text">郑海川个人作品展<span>PORTFOLIO</span></span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">首页</a></li>
-                <li><a href="#portfolio">作品</a></li>
-                <li><a href="#contact">联系</a></li>
-            </ul>
-            <button class="mobile-menu-btn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20.5 12h-17m7.5-7.5L3.5 12l7.5 7.5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3.5 12h17M13 4.5l7.5 7.5-7.5 7.5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.1A9 9 0 0 1 10.9 3a9 9 0 1 0 10.1 10.1Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.2 3.3l12 7.3q2.1 1.4 0 2.8l-12 7.3Q6 22 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+  <symbol id="frames" viewBox="0 0 24 24"><rect x="3" y="3" width="14.5" height="14.5" rx="2"/><path d="M7 21h12a2 2 0 0 0 2-2V7M3 14l5-5 4 4 2-2 3 3"/><circle cx="13" cy="7.5" r="1"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+</svg>
+<a class="skip" href="#portfolio">跳至作品集</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="wordmark" href="#home" aria-label="郑海川 · 首页"><img width="48" height="36" src="assets/mark.svg" alt="">HAICHUAN</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#portfolio">作品集</a>
+      <a href="#games">独立游戏</a>
+      <a href="#about">关于我</a>
     </nav>
-
-    <!-- 英雄区域 + 关于我合并 -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">Technical Artist</div>
-            <h1 class="hero-title">
-                <span class="title-line">让技术充满</span>
-                <span class="title-line highlight">艺术</span>
-            </h1>
-            <p class="hero-subtitle">专注于游戏视觉开发，程序化生成，工具开发，性能优化</p>
-            <a href="#portfolio" class="cta-button">
-                <span>浏览作品</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                </svg>
-            </a>
-        </div>
-        
-        <!-- 关于我信息卡片 -->
-        <div class="hero-about-card">
-            <div class="about-card-content">
-                <div class="about-avatar">
-                    <span>HC</span>
-                </div>
-                <div class="about-info">
-                    <div class="about-header">
-                        <h3 class="about-name">郑海川</h3>
-                        <span class="about-tag">Technical Artist</span>
-                    </div>
-                    <div class="about-meta">
-                        <span class="meta-item">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                            </svg>
-                            浙江传媒学院 · 27届电影制作
-                        </span>
-                    </div>
-                    <p class="about-desc">2年技术美术工作经验，曾任职于<span class="highlight-company">腾讯光子工作室群</span>，参与多款3A 游戏前期预研与制作，完成 TA 相关工具，效果开发与流程打造</p>
-                    
-                    <div class="about-tools">
-                        <h4 class="tools-title">工具使用情况</h4>
-                        <div class="tools-category">
-                            <span class="category-label">擅长引擎：</span>
-                            <div class="tools-icons">
-                                <div class="tool-icon" title="Unreal Engine">UE</div>
-                            </div>
-                        </div>
-                        <div class="tools-category">
-                            <span class="category-label">熟练DCC：</span>
-                            <div class="tools-icons">
-                                <div class="tool-icon" title="Blender">Blender</div>
-                                <div class="tool-icon" title="Houdini">Houdini</div>
-                                <div class="tool-icon" title="DaVinci Resolve">达芬奇</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>向下滚动</span>
-        </div>
-    </section>
-
-    <!-- 作品展示区域 -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title">精选作品</h2>
-                <p class="section-desc">探索技术与艺术的完美融合</p>
-            </div>
-
-            <!-- 分类筛选 -->-->
-            <div class="filter-tabs">
-                <button class="filter-btn active" data-filter="all">全部</button>
-                <button class="filter-btn" data-filter="showreel">混剪</button>
-                <button class="filter-btn" data-filter="project">参与项目</button>
-                <button class="filter-btn" data-filter="visual">效果实现</button>
-                <button class="filter-btn" data-filter="vfx">视觉特效</button>
-                <button class="filter-btn" data-filter="procedural">程序化</button>
-                <button class="filter-btn" data-filter="tool">工具开发</button>
-                <button class="filter-btn" data-filter="ai">AI</button>
-            </div>
-
-            <!-- 作品网格 -->
-            <div class="portfolio-grid">
-                <!-- 作品0: 总作品集混剪 -->
-                <article class="portfolio-item" data-category="showreel">
-                    <div class="item-image">
-                        <div class="image-placeholder showreel-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Show-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Show.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">作品集</span>
-                            <span class="tag">总览</span>
-                        </div>
-                        <h3 class="item-title">技术美术作品集混剪</h3>
-                        <p class="item-desc">精选作品总览，展示技术美术综合能力与创意实现</p>
-                    </div>
-                </article>
-
-                <article id="nexa" class="portfolio-item feature" data-category="tool ai">
-                    <div class="item-image">
-                        <img src="assets/showcase/director.png" alt="NEXA 导演台的双人分镜、机位和时间轴" loading="lazy">
-                        <span class="feature-label">▶　01:59</span>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags"><span class="tag">Electron</span><span class="tag">AI 创作工具</span></div>
-                        <h3 class="item-title"><button type="button" aria-haspopup="dialog" aria-controls="nexa-film">NEXA Canvas · 无限画布</button></h3>
-                        <p class="item-desc">把人物、场景和音频放进同一张画布。用节点连起参考图和生成结果，逐镜调整角色造型与画面。</p>
-                    </div>
-                </article>
-
-                <article class="portfolio-item feature" data-category="visual procedural">
-                    <div class="item-image">
-                        <img src="assets/showcase/evening.png" alt="日和町入夜后的灯光与河岸" loading="lazy">
-                        <span class="feature-label">实机图集　↘</span>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags"><span class="tag">UE 5.9</span><span class="tag">程序化场景</span></div>
-                        <h3 class="item-title"><a href="#hiyori">小城慢慢 · 日和町</a></h3>
-                        <p class="item-desc">用程序搭建微缩街区，从屋瓦、店招到沿河的电车线路。拖动游戏时间轴，观察日影和窗灯的变化。</p>
-                    </div>
-                </article>
-
-                <!-- 作品1: 入青云特效制作 -->
-                <article class="portfolio-item" data-category="project">
-                    <div class="item-image">
-                        <div class="image-placeholder ruqingyun-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Ruqingyun-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Ruqingyun.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2025</span>
-                            <span class="tag">Houdini</span>
-                            <span class="tag">Pyro</span>
-                        </div>
-                        <h3 class="item-title">参与电视剧《入青云》特效制作</h3>
-                        <p class="item-desc">参与制作特效，龙卷风和法术</p>
-                    </div>
-                </article>
-
-                <!-- 作品2: 驾鹤西去特效制作 -->
-                <article class="portfolio-item" data-category="project">
-                    <div class="item-image">
-                        <div class="image-placeholder gowest-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/gowest-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/gowest.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2025</span>
-                            <span class="tag">Houdini</span>
-                            <span class="tag">Pyro</span>
-                            <span class="tag">Vellum</span>
-                        </div>
-                        <h3 class="item-title">北京电影学院毕设《驾鹤西去》</h3>
-                        <p class="item-desc">参与火焰、布料的制作</p>
-                    </div>
-                </article>
-
-                <!-- 作品6: 交互植被视频 -->
-                <article class="portfolio-item" data-category="visual">
-                    <div class="item-image">
-                        <div class="image-placeholder interactive-vegetation video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/interactive-vegetation-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/interactive-vegetation.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">交互</span>
-                            <span class="tag">植被</span>
-                            <span class="tag">RT</span>
-                        </div>
-                        <h3 class="item-title">交互式植被系统</h3>
-                        <p class="item-desc">基于RT的植被交互系统，支持风力、碰撞和踩踏效果</p>
-                    </div>
-                </article>
-
-                <!-- 作品7: 全局物理场视频 -->
-                <article class="portfolio-item" data-category="visual">
-                    <div class="item-image">
-                        <div class="image-placeholder physics-field video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Physics-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Physics.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">物理模拟</span>
-                            <span class="tag">场系统</span>
-                        </div>
-                        <h3 class="item-title">全局物理场</h3>
-                        <p class="item-desc">实时全局物理场计算系统，支持SKM,蓝图，动画，Niagara，Groom</p>
-                    </div>
-                </article>
-
-                <!-- 作品8: 互动小绿球 -->
-                <article class="portfolio-item" data-category="visual">
-                    <div class="item-image">
-                        <div class="image-placeholder green-ball-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/green-ball-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/互动小绿球.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">交互</span>
-                            <span class="tag">物理</span>
-                            <span class="tag">效果</span>
-                        </div>
-                        <h3 class="item-title">互动小绿球</h3>
-                        <p class="item-desc">通过SDF贝塞尔曲线实现灯光与小球的交互</p>
-                    </div>
-                </article>
-
-                <!-- 作品9: Houdini程序化重定向视频 -->
-                <article class="portfolio-item" data-category="procedural">
-                    <div class="item-image">
-                        <div class="image-placeholder retarget video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/retarget-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/retarget.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">Houdini</span>
-                            <span class="tag">动画</span>
-                            <span class="tag">重定向</span>
-                        </div>
-                        <h3 class="item-title">Houdini程序化重定向</h3>
-                        <p class="item-desc">右边为动画资产，左边为无骨骼模型重定向后的结果</p>
-                    </div>
-                </article>
-                
-                <!-- 作品13: VEX程序化插值导出HDA到UE -->
-                <article class="portfolio-item" data-category="visual procedural">
-                    <div class="item-image">
-                        <div class="image-placeholder video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Vex%E7%A8%8B%E5%BA%8F%E5%8C%96%E6%8F%92%E5%80%BC%E5%AF%BC%E5%87%BAhda%E5%88%B0ue.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2025</span>
-                            <span class="tag">VEX</span>
-                            <span class="tag">Houdini</span>
-                            <span class="tag">UE</span>
-                        </div>
-                        <h3 class="item-title">VEX程序化插值导出HDA到UE</h3>
-                        <p class="item-desc">使用VEX编写程序化插值逻辑，并封装成HDA资产导入到虚幻引擎中使用</p>
-                    </div>
-                </article>
-                
-                <!-- 作品10: 校园一站式服务微信小程序 -->
-                <article class="portfolio-item" data-category="project" onclick="window.location.href='campus-service.html'" style="cursor: pointer;">
-                    <div class="item-image">
-                        <div class="image-placeholder" style="background: white; display: flex; align-items: center; justify-content: center; padding: 2rem;">
-                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=campus%20service%20wechat%20mini%20program%20interface%20with%20morning%20greeting%20%22早安，小明%22%20and%20various%20campus%20service%20icons%20including%20campus%20circle,%20lost%20and%20found,%20second-hand%20trade,%20group%20buying,%20class%20help,%20and%20announcements%20in%20a%20mobile%20phone%20frame&image_size=square" alt="校园一站式服务微信小程序" style="max-width: 100%; max-height: 200px; object-fit: contain;">
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">AI</span>
-                            <span class="tag">小程序</span>
-                            <span class="tag">校园服务</span>
-                        </div>
-                        <h3 class="item-title">校园一站式服务微信小程序（WIP）</h3>
-                        <p class="item-desc">Pixso + AiIDE制作的智能校园服务平台，集成外卖快递代拿、小圆圈、组讯发布、闲置交易、交友等多种功能</p>
-                    </div>
-                </article>
-
-                <!-- 作品11: 特效作品合集 -->
-                <article class="portfolio-item" data-category="vfx">
-                    <div class="item-image">
-                        <div class="image-placeholder effects-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/effects-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/特效.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">特效</span>
-                            <span class="tag">合集</span>
-                        </div>
-                        <h3 class="item-title">特效作品合集</h3>
-                        <p class="item-desc">包含离线渲染特效和实时特效</p>
-                    </div>
-                </article>
-
-                <!-- 作品12: 大广赛 -->
-                <article class="portfolio-item" data-category="project">
-                    <div class="item-image">
-                        <div class="image-placeholder daguangsai-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/大广赛-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/大广赛成片2025.5.25.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2025</span>
-                            <span class="tag">大广赛</span>
-                            <span class="tag">Blender</span>
-                        </div>
-                        <h3 class="item-title">大广赛作品</h3>
-                        <p class="item-desc">大广赛HBN洗护产品，Blender+Houdini全流程制作</p>
-                    </div>
-                </article>
-
-                <!-- 作品13: 贴图检查工具 -->
-                <article class="portfolio-item" data-category="tool">
-                    <div class="item-image">
-                        <div class="image-placeholder texture-checker-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/texture-checker-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/贴图检查工具剪辑.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">工具开发</span>
-                            <span class="tag">贴图检查与优化</span>
-                        </div>
-                        <h3 class="item-title">贴图检查工具</h3>
-                        <p class="item-desc">用于检查资产和场景中Actor的材质和贴图信息，并支持优化贴图</p>
-                    </div>
-                </article>
-
-                <!-- 作品14: Blender渲染插件 -->
-                <article class="portfolio-item" data-category="tool">
-                    <div class="item-image">
-                        <div class="image-placeholder blender-plugin-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/blender-plugin-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Blender渲染插件.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">工具开发</span>
-                            <span class="tag">Blender</span>
-                        </div>
-                        <h3 class="item-title">Blender渲染插件</h3>
-                        <p class="item-desc">适配AI 3D工作流，批量将FBX模型输出为Blender的Cycles渲染四视图，资产多视角组合图，环绕视频，方便嵌入资产表格验收</p>
-                    </div>
-                </article>
-
-                <!-- 作品15: 材质批处理工具 -->
-                <article class="portfolio-item" data-category="tool ai">
-                    <div class="item-image">
-                        <div class="image-placeholder material-tool-video video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/material-tool-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/材质批处理工具剪辑.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">工具开发</span>
-                            <span class="tag">AI</span>
-                        </div>
-                        <h3 class="item-title">材质批处理工具</h3>
-                        <p class="item-desc">接入AI自动处理材质命名，然后批量导入引擎，自动创建材质实例并链接贴图和母材质，贴图自动处理格式和压缩，提高美术制作效率</p>
-                    </div>
-                </article>
-
-                <!-- 作品16: AI漫画生成器 -->
-                <article class="portfolio-item" data-category="ai">
-                    <div class="item-image">
-                        <div class="image-placeholder video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/AI%E6%BC%AB%E7%94%BB%E7%94%9F%E6%88%90%E5%99%A8.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">AI</span>
-                            <span class="tag">工具</span>
-                        </div>
-                        <h3 class="item-title">AI漫画生成器</h3>
-                        <p class="item-desc">基于AI工作流的漫画内容生成工具，支持快速生成与迭代</p>
-                    </div>
-                </article>
-
-                <!-- 作品17: Python城市 -->
-                <article class="portfolio-item" data-category="procedural">
-                    <div class="item-image">
-                        <div class="image-placeholder video-container">
-                            <video autoplay muted loop playsinline>
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Python%E5%9F%8E%E5%B8%82.webm" type="video/webm">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-tags">
-                            <span class="tag">2026</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">程序化</span>
-                        </div>
-                        <h3 class="item-title">Python城市</h3>
-                        <p class="item-desc">使用Python进行程序化城市生成与布局构建</p>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 独立游戏展示区域 -->
-    <section id="games" class="games-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Indie Games</span>
-                <h2 class="section-title">独立游戏</h2>
-                <p class="section-desc">个人或团队开发的独立游戏项目</p>
-            </div>
-
-            <article id="hiyori" class="game-showcase">
-                <div class="game-header">
-                    <div class="game-title-area">
-                        <h3 class="game-title">小城慢慢 · 日和町</h3>
-                        <div class="game-tags"><span class="tag">UE 5.9</span><span class="tag">模拟经营原型</span></div>
-                    </div>
-                    <p class="game-intro">从一间小店开始，抽取建筑、规划铺面，让街区慢慢热闹起来。切换到观光模式，跟着居民和电车走过三座桥，看河岸从白天到入夜的变化。</p>
-                </div>
-                <figure class="town-scene">
-                    <a href="assets/showcase/evening.png" target="_blank" rel="noopener" aria-label="在新标签页查看街景原图">
-                        <img src="assets/showcase/evening.png" alt="沿河夜景" loading="lazy" width="1920" height="1080">
-                    </a>
-                    <figcaption>
-                        <div role="group" aria-label="切换实机截图">
-                            <button type="button" data-file="evening" aria-pressed="true">沿河夜景</button>
-                            <button type="button" data-file="day" aria-pressed="false">日间街景</button>
-                            <button type="button" data-file="corner" aria-pressed="false">街角近景</button>
-                        </div>
-                        <a href="assets/showcase/credits.txt" target="_blank" rel="noopener">素材署名 ↗</a>
-                    </figcaption>
-                </figure>
-            </article>
-
-            <!-- 游戏1: MyInteractGame -->
-            <article class="game-showcase">
-                <div class="game-header">
-                    <div class="game-title-area">
-                        <h3 class="game-title">MyInteractGame</h3>
-                        <div class="game-tags">
-                            <span class="tag">UE5</span>
-                            <span class="tag">互动影游</span>
-                            <span class="tag">独立游戏</span>
-                        </div>
-                    </div>
-                    <p class="game-intro">一款基于UE5.3开发的互动影游，包含基于好感度的四种结局，内置了模拟手机朋友圈等交互玩法，存读档功能。</p>
-                </div>
-
-                <div class="game-media">
-                    <!-- 主视频 -->
-                    <div class="game-main-video portfolio-item" data-category="game">
-                        <div class="item-image video-container">
-                            <video autoplay muted loop playsinline poster="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/宣传视频-poster.jpg">
-                                <source src="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/宣传视频.mp4" type="video/mp4">
-                                您的浏览器不支持视频播放
-                            </video>
-                            <button class="video-toggle-btn"></button>
-                        </div>
-                        <div class="item-info" style="display: none;">
-                            <h3 class="item-title">MyInteractGame</h3>
-                            <p class="item-desc">一款基于UE5.3开发的互动影游，包含基于好感度的四种结局，内置了模拟手机朋友圈等交互玩法，存读档功能。</p>
-                        </div>
-                    </div>
-
-                    <!-- 图片网格 - 横向排列在视频下方，4张图片等宽-->
-                    <div class="game-gallery">
-                        <div class="gallery-item">
-                            <img src="assets/images/projects/MyInteractGame/Img1.png" alt="游戏截图1" loading="lazy">
-                            <div class="gallery-overlay">界面展示</div>
-                        </div>
-                        <div class="gallery-item">
-                            <img src="assets/images/projects/MyInteractGame/Img2.png" alt="游戏截图2" loading="lazy">
-                            <div class="gallery-overlay">画面展示</div>
-                        </div>
-                        <div class="gallery-item">
-                            <img src="assets/images/projects/MyInteractGame/Img3.png" alt="游戏截图3" loading="lazy">
-                            <div class="gallery-overlay">场景展示</div>
-                        </div>
-                        <div class="gallery-item">
-                            <img src="assets/images/projects/MyInteractGame/Img5.png" alt="游戏截图4" loading="lazy">
-                            <div class="gallery-overlay">交互细节</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="game-details">
-                    <div class="detail-item">
-                        <span class="detail-label">开发周期</span>
-                        <span class="detail-value">一星期</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">团队规模</span>
-                        <span class="detail-value">8</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">我的职责</span>
-                        <span class="detail-value">客户端开发，策划，导演，后期，配音</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="detail-label">平台</span>
-                        <span class="detail-value">PC</span>
-                    </div>
-                </div>
-
-                <!-- 百度网盘下载链接 -->
-                <div class="game-download">
-                    <span class="download-label">游戏下载</span>
-                    <div class="download-link-wrapper">
-                        <span class="download-url">点击右侧复制按钮获取游戏百度网盘链接：命运请等待Demo链接: https://pan.baidu.com/s/1g73O1lh_xacVnOdasa6IsA?pwd=kyd4 提取码 kyd4</span>
-                        <button class="copy-btn" onclick="copyBaiduLink()" title="复制链接">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
-                            <span class="copy-tooltip">复制</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- 联系方式 -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-info">
-                    <span class="section-tag">Contact</span>
-                    <h2 class="section-title">联系我</h2>
-                    <p class="contact-desc">有项目合作意向或技术交流？欢迎随时联系</p>
-                    <div class="contact-links">
-                        <div class="contact-link email-copy-wrapper">
-                            <a href="mailto:1758972636@qq.com" class="email-link">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                    <polyline points="22,6 12,13 2,6"/>
-                                </svg>
-                                <span class="email-text">1758972636@qq.com</span>
-                            </a>
-                            <button class="copy-btn" onclick="copyEmail()" title="复制邮箱">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                                </svg>
-                                <span class="copy-tooltip">复制</span>
-                            </button>
-                        </div>
-                        <div class="contact-link wechat-copy-wrapper">
-                            <div class="wechat-link">
-                                <div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px;">VX</div>
-                                <span class="wechat-text">zhc2004082909 <span class="wechat-note">(请备注来意)</span></span>
-                            </div>
-                            <button class="copy-btn" onclick="copyWechat()" title="复制微信">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                                </svg>
-                                <span class="copy-tooltip">复制</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 视频模态框 -->
-    <div id="videoModal" class="video-modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <div class="video-container">
-                <video id="modalVideo" controls muted playsinline>
-                    <source src="" type="video/mp4">
-                </video>
-            </div>
-            <div class="modal-info">
-                <h3 id="modalTitle">视频标题</h3>
-                <p id="modalDesc">视频描述</p>
-            </div>
-        </div>
+    <div class="utility">
+      <button id="theme" class="icon-btn" aria-label="切换浅色主题"><svg><use href="#sun"/></svg></button>
+      <a class="contact-link" href="#contact">联系我 <svg><use href="#up-right"/></svg></a>
+      <button id="toggle" class="icon-btn" aria-label="打开导航" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
     </div>
+  </div>
+</header>
 
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="logo-icon">TA</span>
-                    <span class="footer-text">Technical Art Portfolio</span>
-                </div>
-                <p class="footer-copy">&copy; 2026 Technical Artist. All rights reserved.</p>
-            </div>
+<main>
+  <section class="hero" id="home" aria-label="郑海川与代表作">
+    <div class="scenery" aria-hidden="true">
+      <img class="still current" src="assets/covers/evening.webp" fetchpriority="high" alt="">
+    </div>
+    <div class="wrap stage">
+      <div class="identity">
+        <p class="eyebrow"><i class="stripes"></i>TECHNICAL ARTIST</p>
+        <h1>郑海川<span></span></h1>
+        <p class="intro">技术美术师，专注于实时渲染、<span>程序化生成与工具开发。</span></p>
+        <div class="actions">
+          <a class="primary" href="#reel"><svg><use href="#play"/></svg>播放混剪 <span>03:14</span></a>
+          <a class="browse" href="#portfolio">浏览作品 <svg><use href="#down"/></svg></a>
         </div>
-    </footer>
-
-    <dialog id="nexa-film" aria-label="NEXA 画布 · 从想法到成片">
-        <form method="dialog"><strong>NEXA 画布 · 从想法到成片</strong><button aria-label="关闭视频">×</button></form>
-        <video controls playsinline preload="none" src="assets/showcase/nexa.mp4"></video>
-    </dialog>
-    <script src="script.js?v=showcase1"></script>
-    <script src="assets/showcase/projects.js"></script>
+      </div>
+      <div class="deck" role="group" aria-label="切换主视觉">
+        <div class="paging"><span id="number">01</span><div id="ticks"></div><span>04</span></div>
+        <div class="scene-controls">
+          <a class="scene-name" href="#hiyori" aria-live="polite"><svg><use href="#focus"/></svg><span>小城慢慢 · 日和町</span></a>
+          <button class="circle" id="previous" aria-label="上一张主视觉"><svg><use href="#left"/></svg></button>
+          <button class="circle" id="next" aria-label="下一张主视觉"><svg><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio" class="wrap portfolio" aria-labelledby="works-title">
+    <div class="toolbar">
+      <h2 id="works-title">精选作品<sup id="amount" aria-live="polite"></sup></h2>
+      <div id="categories" role="group" aria-label="按类别筛选"></div>
+      <div class="views" role="group" aria-label="浏览方式">
+        <button id="tiles" class="icon-btn" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg><use href="#grid"/></svg></button>
+        <button id="rows" class="icon-btn" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg><use href="#list"/></svg></button>
+      </div>
+    </div>
+    <div class="collection" id="projects"></div>
+    <noscript>请启用 JavaScript 查看作品，或<a href="https://pub-a2c31ca4ebe84349af52b03974d64d69.r2.dev/Show.mp4">直接观看混剪</a>。</noscript>
+  </section>
+  <section class="wrap bio" id="about">
+    <div>
+      <p class="eyebrow"><i class="stripes"></i>ABOUT ME</p>
+      <h2>关于我</h2>
+    </div>
+    <div class="story">
+      <p>我是郑海川，浙江传媒学院电影制作专业 2027 届学生，有两年技术美术工作经验。</p>
+      <p>曾在腾讯光子工作室群参与多款 3A 游戏的前期预研与制作，负责美术工具开发、视觉效果实现和制作流程搭建。</p>
+      <div class="tools"><span>Unreal Engine</span><span>Houdini</span><span>Blender</span><span>DaVinci Resolve</span></div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap connect">
+      <div><p class="eyebrow"><i class="stripes"></i>GET IN TOUCH</p><h2>联系我</h2></div>
+      <div class="methods">
+        <div><span>邮箱</span><a href="mailto:1758972636@qq.com">1758972636@qq.com <svg><use href="#up-right"/></svg></a>
+          <button class="icon-btn" data-copy="1758972636@qq.com" aria-label="复制邮箱" title="复制邮箱"><svg><use href="#copy"/></svg></button></div>
+        <div><span>微信</span><strong>zhc2004082909</strong>
+          <button class="icon-btn" data-copy="zhc2004082909" aria-label="复制微信号" title="复制微信号"><svg><use href="#copy"/></svg></button></div>
+        <p>添加微信时请备注来意。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Haichuan Zheng</span><a href="#home">回到顶部 <svg><use href="#down"/></svg></a></footer>
+<div id="toast" role="status"></div>
+<dialog id="viewer" aria-labelledby="project-name">
+  <div class="viewer-bar">
+    <div id="position"></div>
+    <div class="viewer-actions">
+      <button class="icon-btn" id="prev-work" aria-label="上一个作品"><svg><use href="#left"/></svg></button>
+      <button class="icon-btn" id="next-work" aria-label="下一个作品"><svg><use href="#right"/></svg></button>
+      <button class="circle" id="close-work" aria-label="关闭详情" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+  </div>
+  <div id="media"></div>
+  <div class="details">
+    <h2 id="project-name"></h2>
+    <p id="description"></p>
+    <div id="labels"></div>
+    <div id="extras"></div>
+  </div>
+</dialog>
 </body>
 </html>
