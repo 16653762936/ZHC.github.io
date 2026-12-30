@@ -170,7 +170,8 @@ const works = [
     groups: ["作品混剪"],
     tags: ["Showreel", "03:14"],
     description: "集中展示工具开发、交互效果、动画与程序化场景制作。",
-    video: "Show.mp4",
+    video: "assets/showcase/reel.mp4",
+    fallback: "Show.mp4",
     duration: "03:14"
   }
 ];

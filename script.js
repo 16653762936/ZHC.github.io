@@ -54,6 +54,8 @@ addEventListener('scroll',markPage,{passive:true});
 addEventListener('resize',markPage);
 
 // No timed rotation. The chosen artwork stays visible until the visitor switches it.
+const town = $('.scenery .current');
+town.decode().then(() => $('.scenery').classList.add('ready')).catch(() => {});
 const scenes = ['hiyori','cloud','fx','west'];
 const backdrops = ['evening','cloud','fx','west'];
 const ticks = scenes.map((id,i) => {
@@ -68,18 +70,21 @@ async function scene(i) {
   const n = (i + scenes.length) % scenes.length;
   const serial = ++sceneRequest;
   slideIndex = n;
-  const image = new Image();
-  image.alt = '';
-  image.className = 'still art-' + n;
-  image.src = 'assets/covers/' + backdrops[n] + '.webp';
+  const image = n === 0 ? town : new Image();
+  if (n !== 0) {
+    image.alt = '';
+    image.className = 'still art-' + n;
+    image.src = 'assets/covers/' + backdrops[n] + '.webp';
+  }
   try {await image.decode();} catch { if (serial === sceneRequest) notify('封面加载失败，请重试'); return; }
   if (serial !== sceneRequest) return;
   const old = $('.scenery .current');
-  $('.scenery').append(image);
+  if (image === old) return;
+  if (image !== town) $('.scenery').append(image);
   image.getBoundingClientRect();
   image.classList.add('current');
   old.classList.remove('current');
-  setTimeout(() => old.remove(), 650);
+  if (old !== town) setTimeout(() => old.remove(), 650);
   $('#number').textContent = pad(n+1);
   $('.scene-name span').textContent = work(scenes[n]).title;
   $('.scene-name').href = '#' + scenes[n];
@@ -114,6 +119,18 @@ function edgeMask() {
 $('#categories').addEventListener('scroll', edgeMask, {passive:true});
 addEventListener('resize', edgeMask);
 edgeMask();
+// Native lazy loading can start several screens ahead on slow connections.
+const loadThumb = image => {
+  if (!image.dataset.file) return;
+  image.src = 'assets/fast/' + image.dataset.file + '.webp';
+  delete image.dataset.file;
+};
+const thumbnails = 'IntersectionObserver' in window ? new IntersectionObserver(events => {
+  for (const event of events) if (event.isIntersecting) {
+    thumbnails.unobserve(event.target);
+    loadThumb(event.target);
+  }
+}, {rootMargin:'120px 0px'}) : null;
 const entries = new Map();
 for (const item of works) {
   if (item.id === 'reel') continue;
@@ -122,11 +139,14 @@ for (const item of works) {
   a.href = '#' + item.id;
   a.setAttribute('aria-haspopup','dialog');
   const badge = item.video ? icon('play') + item.duration : item.gallery ? icon('frames') + '0' + item.gallery.length : icon('up-right') + '原型';
-  a.innerHTML = '<div class="thumb"><img loading="lazy" alt="" src="' + cover(item) + '">' +
+  a.innerHTML = '<div class="thumb"><img decoding="async" alt="" data-file="' + (item.cover || item.id) + '">' +
     '<span class="stamp">' + badge + '</span></div>' +
-    '<div class="caption"><h3>' + item.title + '</h3><p>' + item.tags.join('<b> / </b>') + '</p></div>' +
+    '<div class="caption"><h3>' + item.title + '</h3></div>' +
     '<span class="go">' + icon('up-right') + '</span>';
   collection.append(a);
+  const image = a.querySelector('img');
+  if (thumbnails) thumbnails.observe(image);
+  else loadThumb(image);
   entries.set(item,a);
 }
 function filter(name) {
@@ -173,8 +193,14 @@ function showMedia(item, index, play) {
     v.setAttribute('aria-label',item.title);
     v.poster=cover(item);
     v.src=item.video.startsWith('assets/') ? item.video : mediaBase + encodeURIComponent(item.video);
+    let backup = item.fallback;
     v.onerror=() => {
-      if (media.contains(v)) media.append(external(v.src,'播放失败，直接打开视频'));
+      if (!media.contains(v)) return;
+      if (backup) {
+        v.src=mediaBase+encodeURIComponent(backup);
+        backup=null;
+        if (play) v.play().catch(() => {});
+      } else media.append(external(v.src,'播放失败，直接打开视频'));
     };
     media.append(v);
     if (play) v.play().catch(() => {});
